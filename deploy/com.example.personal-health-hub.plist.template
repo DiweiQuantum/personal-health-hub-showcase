@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.personal-health-hub</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__RELEASE_ROOT__/deploy/healthkit_service_wrapper.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__RELEASE_ROOT__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PERSONAL_HEALTH_HUB_RELEASE_ROOT</key>
+    <string>__RELEASE_ROOT__</string>
+    <key>PERSONAL_HEALTH_HUB_DB</key>
+    <string>__PRODUCTION_DB_PATH__</string>
+    <key>PERSONAL_HEALTH_HUB_SECRET_FILE</key>
+    <string>__SECRET_FILE__</string>
+    <key>PERSONAL_HEALTH_HUB_LOG_DIR</key>
+    <string>__LOG_DIR__</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/stderr.log</string>
+</dict>
+</plist>

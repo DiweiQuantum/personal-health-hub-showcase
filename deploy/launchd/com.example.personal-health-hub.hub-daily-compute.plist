@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- DRAFT, NOT LOADED. Last 3 days only (app.hubanalytics.recent), before hub-refresh-extras (06:10) and the
+     06:30 coach job. Sends nothing. Times are Asia/Hong_Kong. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.personal-health-hub.hub-daily-compute</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/venv/bin/python</string>
+    <string>-B</string>
+    <string>-m</string>
+    <string>app.cli.daily_compute</string>
+    <string>--db</string>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/state/health-hub.sqlite3</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/current/backend</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/usr/bin:/bin:/usr/sbin:/sbin</string><key>PYTHONDONTWRITEBYTECODE</key><string>1</string></dict>
+  <key>Umask</key><integer>63</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>5</integer></dict>
+  <key>StandardOutPath</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/logs/daily-compute.log</string>
+  <key>StandardErrorPath</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/logs/daily-compute.log</string>
+  <key>RunAtLoad</key><false/>
+</dict>
+</plist>

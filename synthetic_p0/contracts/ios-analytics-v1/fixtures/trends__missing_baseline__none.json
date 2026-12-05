@@ -1,0 +1,367 @@
+{
+  "analytics_version": "recovery-readiness-v1",
+  "as_of": "2026-01-15T00:00:00Z",
+  "confidence": {
+    "formula": "mean(point confidence; exact state=1, unknown or withheld state=0)",
+    "label": "high",
+    "reasons": [
+      "all_points_exact_and_reconstructable"
+    ],
+    "score": 1.0
+  },
+  "contract_version": "ios-analytics-contract-v1",
+  "data_mode": "synthetic_only",
+  "endpoint": "trends",
+  "fixture": "missing_baseline",
+  "fixture_version": "synthetic-fixtures-v1",
+  "metric_definition": {
+    "formula": "CTL_t=CTL_(t-1)*(1-alpha_ctl)+TSS_t*alpha_ctl; ATL uses the same rule",
+    "missing_semantics": "missing_unknown is never converted to zero; later state is withheld",
+    "name": "training_load_trend",
+    "parameters": {
+      "atl_tau_days": 7.0,
+      "ctl_tau_days": 42.0,
+      "warmup_days": 42
+    },
+    "version": "ctl-atl-tsb-exponential-v1"
+  },
+  "points": [
+    {
+      "atl_end": 5.990494511241828,
+      "atl_morning": 0.0,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 1.0587741006490532,
+      "ctl_morning": 0.0,
+      "date": "2026-01-01",
+      "index": 0,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -4.931720410592775,
+      "tsb_morning": 0.0,
+      "tss": 45.0
+    },
+    {
+      "atl_end": 13.180353315359412,
+      "atl_morning": 5.990494511241828,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 2.445561732709897,
+      "ctl_morning": 1.0587741006490532,
+      "date": "2026-01-02",
+      "index": 1,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -10.734791582649514,
+      "tsb_morning": -4.931720410592775,
+      "tss": 60.0
+    },
+    {
+      "atl_end": 11.42575699998411,
+      "atl_morning": 13.180353315359412,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 2.3880217899514156,
+      "ctl_morning": 2.445561732709897,
+      "date": "2026-01-03",
+      "index": 2,
+      "observation_state": "explicit_rest_day",
+      "quality": [
+        "explicit_rest_day"
+      ],
+      "status": "available",
+      "tsb_end": -9.037735210032693,
+      "tsb_morning": -10.734791582649514,
+      "tss": 0.0
+    },
+    {
+      "atl_end": 20.554504251187634,
+      "atl_morning": 11.42575699998411,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 4.214100732816707,
+      "ctl_morning": 2.3880217899514156,
+      "date": "2026-01-04",
+      "index": 3,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -16.340403518370927,
+      "tsb_morning": -9.037735210032693,
+      "tss": 80.0
+    },
+    {
+      "atl_end": 25.13996098941573,
+      "atl_morning": 20.554504251187634,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 5.409007284422605,
+      "ctl_morning": 4.214100732816707,
+      "date": "2026-01-05",
+      "index": 4,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -19.730953704993127,
+      "tsb_morning": -16.340403518370927,
+      "tss": 55.0
+    },
+    {
+      "atl_end": 26.45255009104985,
+      "atl_morning": 25.13996098941573,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 6.105233433305897,
+      "ctl_morning": 5.409007284422605,
+      "date": "2026-01-06",
+      "index": 5,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -20.347316657743953,
+      "tsb_morning": -19.730953704993127,
+      "tss": 35.0
+    },
+    {
+      "atl_end": 32.249678083453055,
+      "atl_morning": 26.45255009104985,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 7.608569522368846,
+      "ctl_morning": 6.105233433305897,
+      "date": "2026-01-07",
+      "index": 6,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -24.64110856108421,
+      "tsb_morning": -20.347316657743953,
+      "tss": 70.0
+    },
+    {
+      "atl_end": 33.28141721459598,
+      "atl_morning": 32.249678083453055,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 8.370685248428629,
+      "ctl_morning": 7.608569522368846,
+      "date": "2026-01-08",
+      "index": 7,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -24.910731966167354,
+      "tsb_morning": -24.64110856108421,
+      "tss": 40.0
+    },
+    {
+      "atl_end": 37.503861571936696,
+      "atl_morning": 33.28141721459598,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 9.703077510572344,
+      "ctl_morning": 8.370685248428629,
+      "date": "2026-01-09",
+      "index": 8,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -27.800784061364354,
+      "tsb_morning": -24.910731966167354,
+      "tss": 65.0
+    },
+    {
+      "atl_end": 39.16737376449294,
+      "atl_morning": 37.503861571936696,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 10.651196129853863,
+      "ctl_morning": 9.703077510572344,
+      "date": "2026-01-10",
+      "index": 9,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -28.516177634639078,
+      "tsb_morning": -27.800784061364354,
+      "tss": 50.0
+    },
+    {
+      "atl_end": 33.95333070769401,
+      "atl_morning": 39.16737376449294,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 10.400591449782247,
+      "ctl_morning": 10.651196129853863,
+      "date": "2026-01-11",
+      "index": 10,
+      "observation_state": "explicit_rest_day",
+      "quality": [
+        "explicit_rest_day"
+      ],
+      "status": "available",
+      "tsb_end": -23.55273925791176,
+      "tsb_morning": -28.516177634639078,
+      "tss": 0.0
+    },
+    {
+      "atl_end": 39.417549532145514,
+      "atl_morning": 33.95333070769401,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 11.920506576231528,
+      "ctl_morning": 10.400591449782247,
+      "date": "2026-01-12",
+      "index": 11,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -27.497042955913987,
+      "tsb_morning": -23.55273925791176,
+      "tss": 75.0
+    },
+    {
+      "atl_end": 40.16069706296688,
+      "atl_morning": 39.417549532145514,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 12.698811262891011,
+      "ctl_morning": 11.920506576231528,
+      "date": "2026-01-13",
+      "index": 12,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -27.46188580007587,
+      "tsb_morning": -27.497042955913987,
+      "tss": 45.0
+    },
+    {
+      "atl_end": 42.80174673743713,
+      "atl_morning": 40.16069706296688,
+      "confidence": {
+        "label": "high",
+        "reasons": [
+          "complete_observation_and_reconstructable_state"
+        ],
+        "score": 1.0
+      },
+      "ctl_end": 13.811728453219093,
+      "ctl_morning": 12.698811262891011,
+      "date": "2026-01-14",
+      "index": 13,
+      "observation_state": "observation_complete",
+      "quality": [
+        "observation_complete"
+      ],
+      "status": "available",
+      "tsb_end": -28.990018284218035,
+      "tsb_morning": -27.46188580007587,
+      "tss": 60.0
+    }
+  ],
+  "provenance": {
+    "data_origin": "synthetic",
+    "fixture_version": "synthetic-fixtures-v1",
+    "generator": "phh_analytics.fixtures"
+  },
+  "status": "available",
+  "timezone": "UTC",
+  "windows": {
+    "baseline_end_date": "2025-12-27",
+    "baseline_start_date": "2025-12-25",
+    "current_date": "2026-01-15",
+    "date_timezone": "UTC",
+    "trend_end_date": "2026-01-14",
+    "trend_start_date": "2026-01-01"
+  }
+}

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Ask the PHH AI coach a question from the terminal (Mac mini). Usage: ask "问题"
+# Reads the hub read token from its file; never prints it. Output: the answer, then a one-line footer.
+set -eu
+HUB="$HOME/Library/Application Support/PersonalHealthHub/hub"
+[ $# -ge 1 ] || { echo "usage: ask \"question\"" >&2; exit 2; }
+TOKEN=$(cat "$HUB/secrets/read-token")
+/usr/bin/python3 - "$*" "$TOKEN" <<'PY'
+import json, sys, urllib.request, urllib.error
+question, token = sys.argv[1], sys.argv[2]
+req = urllib.request.Request("http://127.0.0.1:18500/api/coach/ask", method="POST",
+                             data=json.dumps({"question": question}).encode(),
+                             headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"})
+try:
+    with urllib.request.urlopen(req, timeout=600) as r:
+        d = json.load(r)
+except urllib.error.HTTPError as e:
+    print(f"error {e.code}: {e.read().decode()[:200]}", file=sys.stderr); sys.exit(1)
+print(d["answer"])
+print(f"\n— run {d['run_id']} · {d['model']} · 工具 {d['tool_calls']} 次 · 写入 {d['writes']} 条 · tokens {d.get('prompt_tokens')}/{d.get('completion_tokens')}")
+PY

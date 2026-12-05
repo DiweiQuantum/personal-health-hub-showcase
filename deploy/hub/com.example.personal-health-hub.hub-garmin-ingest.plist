@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.personal-health-hub.hub-garmin-ingest</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/venv/bin/python</string>
+    <string>-B</string>
+    <string>-m</string>
+    <string>app.garmin_ingest</string>
+    <string>--db</string>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/state/health-hub.sqlite3</string>
+    <string>--garmin-root</string>
+    <string>/Users/example/Library/Application Support/GarminTraining/app/Dropbox/Riding and Training/GarminTraining</string>
+    <string>--raw-archive</string>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/raw</string>
+    <string>--status-file</string>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/state/status/garmin-ingest.json</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/current/backend</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>PYTHONDONTWRITEBYTECODE</key><string>1</string>
+  </dict>
+  <key>StartInterval</key><integer>3600</integer>
+  <key>RunAtLoad</key><true/>
+  <key>ProcessType</key><string>Background</string>
+  <key>Umask</key><integer>63</integer>
+  <key>StandardOutPath</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/logs/garmin-ingest.log</string>
+  <key>StandardErrorPath</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/logs/garmin-ingest.log</string>
+</dict>
+</plist>

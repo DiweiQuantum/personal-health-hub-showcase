@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- DRAFT, NOT LOADED. Daily body alert, after hub-refresh-extras (06:10). Writes a message file to the outbox; delivery needs the Hermes forwarder
+     (see deploy/EXTRAS_ROLLOUT.md). Times are the Mac mini's local time, Asia/Hong_Kong. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.personal-health-hub.hub-alert-push</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/venv/bin/python</string>
+    <string>-B</string>
+    <string>-m</string>
+    <string>app.cli.alert_push</string>
+    <string>--db</string>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/state/health-hub.sqlite3</string>
+    <string>--outbox</string>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/state/outbox</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/current/backend</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>PYTHONDONTWRITEBYTECODE</key><string>1</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>20</integer></dict>
+  <key>ProcessType</key><string>Background</string>
+  <key>Umask</key><integer>63</integer>
+  <key>StandardOutPath</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/logs/alert-push.log</string>
+  <key>StandardErrorPath</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/logs/alert-push.log</string>
+</dict>
+</plist>

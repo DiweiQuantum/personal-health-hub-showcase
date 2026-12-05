@@ -1,0 +1,362 @@
+{
+  "HKQuantityTypeIdentifierElectrodermalActivity": {
+    "kind": "quantity",
+    "unit": "S"
+  },
+  "HKQuantityTypeIdentifierNikeFuel": {
+    "kind": "quantity",
+    "unit": "count"
+  },
+  "HKQuantityTypeIdentifierPeripheralPerfusionIndex": {
+    "kind": "quantity",
+    "unit": "fraction"
+  },
+  "HKQuantityTypeIdentifierBloodPressureSystolic": {
+    "kind": "quantity",
+    "unit": "mmHg"
+  },
+  "HKQuantityTypeIdentifierBloodPressureDiastolic": {
+    "kind": "quantity",
+    "unit": "mmHg"
+  },
+  "HKQuantityTypeIdentifierNumberOfTimesFallen": {
+    "kind": "quantity",
+    "unit": "count"
+  },
+  "HKCategoryTypeIdentifierEnvironmentalAudioExposureEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierHypertensionEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKQuantityTypeIdentifierHeartRate": {
+    "kind": "quantity",
+    "unit": "count/min"
+  },
+  "HKQuantityTypeIdentifierRestingHeartRate": {
+    "kind": "quantity",
+    "unit": "count/min"
+  },
+  "HKQuantityTypeIdentifierHeartRateVariabilitySDNN": {
+    "kind": "quantity",
+    "unit": "ms"
+  },
+  "HKQuantityTypeIdentifierHeartRateVariabilityRMSSD": {
+    "kind": "quantity",
+    "unit": "ms"
+  },
+  "HKQuantityTypeIdentifierWalkingHeartRateAverage": {
+    "kind": "quantity",
+    "unit": "count/min"
+  },
+  "HKQuantityTypeIdentifierHeartRateRecoveryOneMinute": {
+    "kind": "quantity",
+    "unit": "count/min"
+  },
+  "HKQuantityTypeIdentifierVO2Max": {
+    "kind": "quantity",
+    "unit": "mL/kg/min"
+  },
+  "HKQuantityTypeIdentifierOxygenSaturation": {
+    "kind": "quantity",
+    "unit": "fraction"
+  },
+  "HKQuantityTypeIdentifierAtrialFibrillationBurden": {
+    "kind": "quantity",
+    "unit": "fraction"
+  },
+  "HKQuantityTypeIdentifierAppleSleepingWristTemperature": {
+    "kind": "quantity",
+    "unit": "degC"
+  },
+  "HKQuantityTypeIdentifierRespiratoryRate": {
+    "kind": "quantity",
+    "unit": "count/min"
+  },
+  "HKQuantityTypeIdentifierAppleSleepingBreathingDisturbances": {
+    "kind": "quantity",
+    "unit": "count"
+  },
+  "HKQuantityTypeIdentifierBodyTemperature": {
+    "kind": "quantity",
+    "unit": "degC"
+  },
+  "HKQuantityTypeIdentifierStepCount": {
+    "kind": "quantity",
+    "unit": "count"
+  },
+  "HKQuantityTypeIdentifierDistanceWalkingRunning": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierDistanceCycling": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierDistanceSwimming": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierDistanceWheelchair": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierDistanceDownhillSnowSports": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierDistanceCrossCountrySkiing": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierDistancePaddleSports": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierDistanceRowing": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierDistanceSkatingSports": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierActiveEnergyBurned": {
+    "kind": "quantity",
+    "unit": "kcal"
+  },
+  "HKQuantityTypeIdentifierBasalEnergyBurned": {
+    "kind": "quantity",
+    "unit": "kcal"
+  },
+  "HKQuantityTypeIdentifierFlightsClimbed": {
+    "kind": "quantity",
+    "unit": "count"
+  },
+  "HKQuantityTypeIdentifierAppleExerciseTime": {
+    "kind": "quantity",
+    "unit": "min"
+  },
+  "HKQuantityTypeIdentifierAppleStandTime": {
+    "kind": "quantity",
+    "unit": "min"
+  },
+  "HKQuantityTypeIdentifierAppleMoveTime": {
+    "kind": "quantity",
+    "unit": "min"
+  },
+  "HKQuantityTypeIdentifierPushCount": {
+    "kind": "quantity",
+    "unit": "count"
+  },
+  "HKQuantityTypeIdentifierSwimmingStrokeCount": {
+    "kind": "quantity",
+    "unit": "count"
+  },
+  "HKQuantityTypeIdentifierRunningPower": {
+    "kind": "quantity",
+    "unit": "W"
+  },
+  "HKQuantityTypeIdentifierRunningSpeed": {
+    "kind": "quantity",
+    "unit": "m/s"
+  },
+  "HKQuantityTypeIdentifierCyclingPower": {
+    "kind": "quantity",
+    "unit": "W"
+  },
+  "HKQuantityTypeIdentifierCyclingSpeed": {
+    "kind": "quantity",
+    "unit": "m/s"
+  },
+  "HKQuantityTypeIdentifierCyclingCadence": {
+    "kind": "quantity",
+    "unit": "count/min"
+  },
+  "HKQuantityTypeIdentifierCyclingFunctionalThresholdPower": {
+    "kind": "quantity",
+    "unit": "W"
+  },
+  "HKQuantityTypeIdentifierPhysicalEffort": {
+    "kind": "quantity",
+    "unit": "kcal/(kg*hr)"
+  },
+  "HKQuantityTypeIdentifierWorkoutEffortScore": {
+    "kind": "quantity",
+    "unit": "appleEffortScore"
+  },
+  "HKQuantityTypeIdentifierEstimatedWorkoutEffortScore": {
+    "kind": "quantity",
+    "unit": "appleEffortScore"
+  },
+  "HKQuantityTypeIdentifierCrossCountrySkiingSpeed": {
+    "kind": "quantity",
+    "unit": "m/s"
+  },
+  "HKQuantityTypeIdentifierPaddleSportsSpeed": {
+    "kind": "quantity",
+    "unit": "m/s"
+  },
+  "HKQuantityTypeIdentifierRowingSpeed": {
+    "kind": "quantity",
+    "unit": "m/s"
+  },
+  "HKQuantityTypeIdentifierWalkingSpeed": {
+    "kind": "quantity",
+    "unit": "m/s"
+  },
+  "HKQuantityTypeIdentifierWalkingStepLength": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierWalkingAsymmetryPercentage": {
+    "kind": "quantity",
+    "unit": "fraction"
+  },
+  "HKQuantityTypeIdentifierWalkingDoubleSupportPercentage": {
+    "kind": "quantity",
+    "unit": "fraction"
+  },
+  "HKQuantityTypeIdentifierAppleWalkingSteadiness": {
+    "kind": "quantity",
+    "unit": "fraction"
+  },
+  "HKQuantityTypeIdentifierSixMinuteWalkTestDistance": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierStairAscentSpeed": {
+    "kind": "quantity",
+    "unit": "m/s"
+  },
+  "HKQuantityTypeIdentifierStairDescentSpeed": {
+    "kind": "quantity",
+    "unit": "m/s"
+  },
+  "HKQuantityTypeIdentifierRunningStrideLength": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierRunningVerticalOscillation": {
+    "kind": "quantity",
+    "unit": "cm"
+  },
+  "HKQuantityTypeIdentifierRunningGroundContactTime": {
+    "kind": "quantity",
+    "unit": "ms"
+  },
+  "HKQuantityTypeIdentifierHeadphoneAudioExposure": {
+    "kind": "quantity",
+    "unit": "dBASPL"
+  },
+  "HKQuantityTypeIdentifierEnvironmentalAudioExposure": {
+    "kind": "quantity",
+    "unit": "dBASPL"
+  },
+  "HKQuantityTypeIdentifierEnvironmentalSoundReduction": {
+    "kind": "quantity",
+    "unit": "dBASPL"
+  },
+  "HKQuantityTypeIdentifierTimeInDaylight": {
+    "kind": "quantity",
+    "unit": "min"
+  },
+  "HKQuantityTypeIdentifierUnderwaterDepth": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierWaterTemperature": {
+    "kind": "quantity",
+    "unit": "degC"
+  },
+  "HKQuantityTypeIdentifierBloodGlucose": {
+    "kind": "quantity",
+    "unit": "mg/dL"
+  },
+  "HKQuantityTypeIdentifierBodyMass": {
+    "kind": "quantity",
+    "unit": "kg"
+  },
+  "HKQuantityTypeIdentifierBodyMassIndex": {
+    "kind": "quantity",
+    "unit": "count"
+  },
+  "HKQuantityTypeIdentifierBodyFatPercentage": {
+    "kind": "quantity",
+    "unit": "fraction"
+  },
+  "HKQuantityTypeIdentifierLeanBodyMass": {
+    "kind": "quantity",
+    "unit": "kg"
+  },
+  "HKQuantityTypeIdentifierHeight": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKQuantityTypeIdentifierWaistCircumference": {
+    "kind": "quantity",
+    "unit": "m"
+  },
+  "HKCategoryTypeIdentifierSleepAnalysis": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierAppleStandHour": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierAppleWalkingSteadinessEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierSleepApneaEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierLowHeartRateEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierHighHeartRateEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierIrregularHeartRhythmEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierLowCardioFitnessEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierHeadphoneAudioExposureEvent": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKCategoryTypeIdentifierMindfulSession": {
+    "kind": "category",
+    "unit": null
+  },
+  "HKWorkoutTypeIdentifier": {
+    "kind": "workout",
+    "unit": null
+  },
+  "HKActivitySummaryTypeIdentifier": {
+    "kind": "activitySummary",
+    "unit": null
+  },
+  "HKDataTypeIdentifierHeartbeatSeries": {
+    "kind": "heartbeat",
+    "unit": "s"
+  },
+  "HKDataTypeIdentifierElectrocardiogram": {
+    "kind": "ecg",
+    "unit": "uV"
+  },
+  "HKWorkoutRouteTypeIdentifier": {
+    "kind": "route",
+    "unit": null
+  }
+}

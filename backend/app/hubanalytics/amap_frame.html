@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>map</title>
+<style>html,body,#map{margin:0;width:100%;height:100%;overflow:hidden}</style>
+<div id="map"></div>
+<script>
+"use strict";
+/* Runs in a sandboxed frame with no origin: it cannot read the health pages, their storage or cookies. It loads AMap's
+   script and draws the lines the parent posts; nothing else is sent to it. Inline on purpose: a sandboxed page could
+   not fetch a second file from behind the sign-in. */
+(() => {
+const PARENT = new URL(location.href).origin;
+const number = Number.isFinite;
+const linesOk = lines => Array.isArray(lines) && lines.length <= 20000 && lines.every(l => l && /^#[0-9a-f]{6}$/.test(l.color) &&
+  Array.isArray(l.path) && l.path.length > 1 && l.path.every(p => Array.isArray(p) && p.length === 2 && number(p[0]) && number(p[1]) &&
+  Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90));
+const initOk = m => typeof m.key === "string" && /^[A-Za-z0-9_-]{8,128}$/.test(m.key) && m.version === "2.0" && typeof m.interactive === "boolean" &&
+  typeof m.securityCode === "string" && /^[A-Za-z0-9_-]{8,128}$/.test(m.securityCode) && linesOk(m.lines);
+const tell = type => parent.postMessage({type}, PARENT);
+let map, drawn = [], pending, interactive = true, started = false, fitted = false;
+function draw(lines) {
+  if (!map) { pending = lines; return; }
+  if (drawn.length) map.remove(drawn);
+  drawn = lines.map(({color, path}) => new AMap.Polyline({path, strokeColor: color, strokeWeight: interactive ? 4 : 3, lineJoin: "round", lineCap: "round"}));
+  map.add(drawn);
+  if (!fitted && drawn.length) { fitted = true; map.setFitView(drawn, true, [20, 20, 20, 20], 17); }
+}
+function start(m) {
+  started = true; interactive = m.interactive; pending = m.lines;
+  window._AMapSecurityConfig = {securityJsCode: m.securityCode};       // must be set before AMap's script runs
+  const script = document.createElement("script");
+  script.src = `https://webapi.amap.com/maps?v=${m.version}&key=${encodeURIComponent(m.key)}`;
+  script.onerror = () => tell("phh-map-error");
+  script.onload = () => {
+    try {
+      map = new AMap.Map("map", {viewMode: "2D", zoomEnable: interactive, dragEnable: interactive, doubleClickZoom: interactive,
+        touchZoom: interactive, scrollWheel: false, keyboardEnable: false});
+      map.on("complete", () => tell("phh-map-complete"));
+      draw(pending);
+    } catch (_) { tell("phh-map-error"); }
+  };
+  document.head.append(script);
+}
+addEventListener("message", event => {
+  if (event.source !== parent || event.origin !== PARENT) return;
+  const m = event.data;
+  if (!m || typeof m !== "object") return;
+  if (m.type === "phh-map-init" && !started && initOk(m)) start(m);
+  else if (m.type === "phh-map-lines" && started && linesOk(m.lines)) draw(m.lines);
+});
+tell("phh-map-ready");
+})();
+</script>

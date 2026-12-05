@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- DRAFT, NOT LOADED. Install only together with a release that contains backend/app/cli/refresh_extras.py and after
+     the user approves the production rollout. 06:10 HKT: before hub-coach-daily (06:30), so the morning brief
+     sees today's alerts. The analytics job must have run for the day; check its schedule when installing.
+     Meals for the fueling view are read by the hub service itself, not by this job. Sends no messages. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.personal-health-hub.hub-refresh-extras</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/venv/bin/python</string>
+    <string>-B</string>
+    <string>-m</string>
+    <string>app.cli.refresh_extras</string>
+    <string>--db</string>
+    <string>/Users/example/Library/Application Support/PersonalHealthHub/hub/state/health-hub.sqlite3</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/current/backend</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/usr/bin:/bin:/usr/sbin:/sbin</string><key>PERSONAL_HEALTH_HUB_MEALS</key><string>/Volumes/External/.CloudStorage/Data/Dropbox/AI-Workspace/projects/personal-health-hub/nutrition-journal/data/meals.jsonl</string>
+    <key>PYTHONDONTWRITEBYTECODE</key><string>1</string></dict>
+  <key>Umask</key><integer>63</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>10</integer></dict>
+  <key>StandardOutPath</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/logs/refresh-extras.log</string>
+  <key>StandardErrorPath</key><string>/Users/example/Library/Application Support/PersonalHealthHub/hub/logs/refresh-extras.log</string>
+  <key>RunAtLoad</key><false/>
+</dict>
+</plist>

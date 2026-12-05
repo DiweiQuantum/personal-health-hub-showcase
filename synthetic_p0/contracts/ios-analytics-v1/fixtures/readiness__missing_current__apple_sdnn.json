@@ -1,0 +1,54 @@
+{
+  "analytics_version": "recovery-readiness-v1",
+  "as_of": "2026-01-15T00:00:00Z",
+  "confidence": {
+    "formula": "min(recovery confidence, trend confidence) when both inputs exist",
+    "label": "low",
+    "reasons": [
+      "all_points_exact_and_reconstructable",
+      "current_hrv_missing",
+      "insufficient_baseline_or_sample",
+      "missing_current_hrv"
+    ],
+    "score": 0.0
+  },
+  "contract_version": "ios-analytics-contract-v1",
+  "data_mode": "synthetic_only",
+  "endpoint": "readiness",
+  "fixture": "missing_current",
+  "fixture_version": "synthetic-fixtures-v1",
+  "hrv": {
+    "metric": "SDNN",
+    "source": "apple_healthkit"
+  },
+  "inputs": {
+    "latest_tsb_end": -28.990018284218035,
+    "load_balance_score": 0.0,
+    "recovery_score": null
+  },
+  "provenance": {
+    "data_origin": "synthetic",
+    "fixture_version": "synthetic-fixtures-v1",
+    "generator": "phh_analytics.fixtures"
+  },
+  "quality": [
+    "all_points_exact_and_reconstructable",
+    "insufficient_baseline_or_sample",
+    "missing_current_hrv"
+  ],
+  "score": null,
+  "scoring": {
+    "formula": "load_balance_score=clamp(50 + 2 * latest_tsb_end); readiness=mean(recovery_score, load_balance_score) when both are available",
+    "interpretation": "transparent synthetic heuristic; not a medical or validated readiness assessment"
+  },
+  "status": "unavailable",
+  "timezone": "UTC",
+  "windows": {
+    "baseline_end_date": "2025-12-31",
+    "baseline_start_date": "2025-12-25",
+    "current_date": "2026-01-15",
+    "date_timezone": "UTC",
+    "trend_end_date": "2026-01-14",
+    "trend_start_date": "2026-01-01"
+  }
+}

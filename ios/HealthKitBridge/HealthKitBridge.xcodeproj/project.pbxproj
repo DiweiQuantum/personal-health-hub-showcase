@@ -1,0 +1,151 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D6E2E2174B685AA5A9F62FE9 /* HealthKitBridgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFBF175CEF7651D3831823A5 /* HealthKitBridgeApp.swift */; };
+		21C6C58393DF50EEBD2CE786 /* HealthKitRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CAD46E88D2151189C003A4B /* HealthKitRecord.swift */; };
+		025C6A6B14B155D4A2528C73 /* AnchorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002D60F5C8555BC3994AB448 /* AnchorStore.swift */; };
+		21B81486B91E5C12B6E72D5B /* HealthKitClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A3B91B3BEE5333943943AB /* HealthKitClient.swift */; };
+		5E2A7FD25CE25FA89A46BA37 /* HealthKitMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20C29570F955F45B0F278DA /* HealthKitMapper.swift */; };
+		CD4841DE94D352728ACB2DF3 /* HealthKitAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00F93B0C307B5BA0A5B4A7A2 /* HealthKitAPIClient.swift */; };
+		8E2220E55BB35F249D8205CC /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B720A3A5A2875007A6D401BC /* KeychainStore.swift */; };
+		68FD84B76CA15DBAB4E20A0F /* SyncCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58634B3D814F547396F2B8E8 /* SyncCoordinator.swift */; };
+		A8E09D3E222556058314E1ED /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B83AEDEEF9E57DA9D6C57F1 /* Views.swift */; };
+		104F03A6654E51F1A2873B67 /* Info.plist in Sources */ = {isa = PBXBuildFile; fileRef = FBFABB2D3378544081AC50BC /* Info.plist */; };
+		D2C25A2C60E45E3F8EFD8B48 /* HealthKitBridge.entitlements in Sources */ = {isa = PBXBuildFile; fileRef = 17B1D2D1E9425FF497819D63 /* HealthKitBridge.entitlements */; };
+		674179003103578EAB206500 /* PrivacyInfo.xcprivacy in Sources */ = {isa = PBXBuildFile; fileRef = 3A156CE6CB725043A594CA44 /* PrivacyInfo.xcprivacy */; };
+		80F9F2A0549A58C081987BE2 /* HealthKitMapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81503EFEB36E5300ADF0ABBF /* HealthKitMapperTests.swift */; };
+		8E4F4C6FBD9F59A899791F61 /* SyncCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A108AE83F505F729603763A /* SyncCoordinatorTests.swift */; };
+		ABAD36E7CC9F5B33B8D66DD6 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63EBFE117C235953A6DC253D /* HealthKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		CFBF175CEF7651D3831823A5 /* HealthKitBridgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/HealthKitBridgeApp.swift; sourceTree = SOURCE_ROOT; };
+		2CAD46E88D2151189C003A4B /* HealthKitRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/HealthKitRecord.swift; sourceTree = SOURCE_ROOT; };
+		002D60F5C8555BC3994AB448 /* AnchorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence/AnchorStore.swift; sourceTree = SOURCE_ROOT; };
+		79A3B91B3BEE5333943943AB /* HealthKitClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/HealthKit/HealthKitClient.swift; sourceTree = SOURCE_ROOT; };
+		D20C29570F955F45B0F278DA /* HealthKitMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/HealthKit/HealthKitMapper.swift; sourceTree = SOURCE_ROOT; };
+		00F93B0C307B5BA0A5B4A7A2 /* HealthKitAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Networking/HealthKitAPIClient.swift; sourceTree = SOURCE_ROOT; };
+		B720A3A5A2875007A6D401BC /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Security/KeychainStore.swift; sourceTree = SOURCE_ROOT; };
+		58634B3D814F547396F2B8E8 /* SyncCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Sync/SyncCoordinator.swift; sourceTree = SOURCE_ROOT; };
+		2B83AEDEEF9E57DA9D6C57F1 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Views.swift; sourceTree = SOURCE_ROOT; };
+		FBFABB2D3378544081AC50BC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Support/Info.plist; sourceTree = SOURCE_ROOT; };
+		17B1D2D1E9425FF497819D63 /* HealthKitBridge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Support/HealthKitBridge.entitlements; sourceTree = SOURCE_ROOT; };
+		3A156CE6CB725043A594CA44 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		81503EFEB36E5300ADF0ABBF /* HealthKitMapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/HealthKitMapperTests.swift; sourceTree = SOURCE_ROOT; };
+		9A108AE83F505F729603763A /* SyncCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/SyncCoordinatorTests.swift; sourceTree = SOURCE_ROOT; };
+		63EBFE117C235953A6DC253D /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		CF91870167C25ABF92665564 /* HealthKitBridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HealthKitBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		580D6BF080AD53319EEB955C /* HealthKitBridgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HealthKitBridgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		055B724C443D570DB80CAAFB /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ABAD36E7CC9F5B33B8D66DD6 /* HealthKit.framework in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+		B6FD919D66F15B68B69CF939 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CFC33B7FDFC159BE890399C3 = {isa = PBXGroup; children = ( 1A3864805DEC5AEEBCC1D079, 1F76C975C6965097813C152B, 3A156CE6CB725043A594CA44, A7159382AF8D5820AD101417 ); sourceTree = SOURCE_ROOT; };
+		1A3864805DEC5AEEBCC1D079 = {isa = PBXGroup; children = (
+			CFBF175CEF7651D3831823A5 /* HealthKitBridgeApp.swift */,
+			2CAD46E88D2151189C003A4B /* HealthKitRecord.swift */,
+			002D60F5C8555BC3994AB448 /* AnchorStore.swift */,
+			79A3B91B3BEE5333943943AB /* HealthKitClient.swift */,
+			D20C29570F955F45B0F278DA /* HealthKitMapper.swift */,
+			00F93B0C307B5BA0A5B4A7A2 /* HealthKitAPIClient.swift */,
+			B720A3A5A2875007A6D401BC /* KeychainStore.swift */,
+			58634B3D814F547396F2B8E8 /* SyncCoordinator.swift */,
+			2B83AEDEEF9E57DA9D6C57F1 /* Views.swift */,
+			FBFABB2D3378544081AC50BC /* Info.plist */,
+			17B1D2D1E9425FF497819D63 /* HealthKitBridge.entitlements */,
+		); path = .; sourceTree = SOURCE_ROOT; };
+		1F76C975C6965097813C152B = {isa = PBXGroup; children = (
+			81503EFEB36E5300ADF0ABBF /* HealthKitMapperTests.swift */,
+			9A108AE83F505F729603763A /* SyncCoordinatorTests.swift */,
+		); path = .; sourceTree = SOURCE_ROOT; };
+		A7159382AF8D5820AD101417 = {isa = PBXGroup; children = ( CF91870167C25ABF92665564 /* HealthKitBridge.app */, 580D6BF080AD53319EEB955C /* HealthKitBridgeTests.xctest */ ); name = Products; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4BF48ABE1EDF554D8C169489 /* HealthKitBridge */ = {isa = PBXNativeTarget; buildConfigurationList = C47C381DD757504E9C1ACB13; buildPhases = ( 751948C4E0175BC48B678F07, 055B724C443D570DB80CAAFB, B3FB50FB6BBF5BA0B0531994 ); buildRules = (); dependencies = (); name = HealthKitBridge; productName = HealthKitBridge; productReference = CF91870167C25ABF92665564; productType = "com.apple.product-type.application"; };
+		D00A40CC6EE95BBC91FEE4A9 /* HealthKitBridgeTests */ = {isa = PBXNativeTarget; buildConfigurationList = 5320252AD5475E649CA6DAD2; buildPhases = ( 363764EA941357448CF1239C, B6FD919D66F15B68B69CF939, 463E25E36A76599F8C112C5E ); buildRules = (); dependencies = ( 8C8CE0A78BFF5A6BBBE70AD7 /* HealthKitBridge target dependency */, ); name = HealthKitBridgeTests; productName = HealthKitBridgeTests; productReference = 580D6BF080AD53319EEB955C; productType = "com.apple.product-type.bundle.unit-test"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9B4DC86F06365D61B61304F0 /* Project object */ = {isa = PBXProject; attributes = { LastUpgradeCheck = 1600; TargetAttributes = { 4BF48ABE1EDF554D8C169489 = { CreatedOnToolsVersion = 1600; }; D00A40CC6EE95BBC91FEE4A9 = { CreatedOnToolsVersion = 1600; TestTargetID = 4BF48ABE1EDF554D8C169489; }; }; }; buildConfigurationList = EB3DADE5F0AA5033A61DCA05; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = ( en, Base ); mainGroup = CFC33B7FDFC159BE890399C3; productRefGroup = A7159382AF8D5820AD101417; projectDirPath = ""; projectRoot = ""; targets = ( 4BF48ABE1EDF554D8C169489, D00A40CC6EE95BBC91FEE4A9 ); };
+/* End PBXProject section */
+
+/* Begin PBXTargetDependency section */
+		8C8CE0A78BFF5A6BBBE70AD7 /* HealthKitBridge target dependency */ = {isa = PBXTargetDependency; target = 4BF48ABE1EDF554D8C169489 /* HealthKitBridge */; targetProxy = E26FF5C77D725D90A68D817C /* PBXContainerItemProxy */; };
+/* End PBXTargetDependency section */
+
+/* Begin PBXContainerItemProxy section */
+		E26FF5C77D725D90A68D817C /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 9B4DC86F06365D61B61304F0 /* Project object */; proxyType = 1; remoteGlobalIDString = 4BF48ABE1EDF554D8C169489; remoteInfo = HealthKitBridge; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B3FB50FB6BBF5BA0B0531994 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( 674179003103578EAB206500 /* PrivacyInfo.xcprivacy in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		463E25E36A76599F8C112C5E /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		751948C4E0175BC48B678F07 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			D6E2E2174B685AA5A9F62FE9 /* HealthKitBridgeApp.swift in Sources */,
+			21C6C58393DF50EEBD2CE786 /* HealthKitRecord.swift in Sources */,
+			025C6A6B14B155D4A2528C73 /* AnchorStore.swift in Sources */,
+			21B81486B91E5C12B6E72D5B /* HealthKitClient.swift in Sources */,
+			5E2A7FD25CE25FA89A46BA37 /* HealthKitMapper.swift in Sources */,
+			CD4841DE94D352728ACB2DF3 /* HealthKitAPIClient.swift in Sources */,
+			8E2220E55BB35F249D8205CC /* KeychainStore.swift in Sources */,
+			68FD84B76CA15DBAB4E20A0F /* SyncCoordinator.swift in Sources */,
+			A8E09D3E222556058314E1ED /* Views.swift in Sources */,
+		); runOnlyForDeploymentPostprocessing = 0; };
+		363764EA941357448CF1239C /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			80F9F2A0549A58C081987BE2 /* HealthKitMapperTests.swift in Sources */,
+			8E4F4C6FBD9F59A899791F61 /* SyncCoordinatorTests.swift in Sources */,
+		); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		19D7DABD9A36571496F07290 /* Project */ = {isa = XCBuildConfiguration; buildSettings = {
+			SWIFT_VERSION = 5.0;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			CLANG_ENABLE_MODULES = YES;
+		}; name = Project; };
+		3765E6A2B5945DE0B9BD6B36 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			PRODUCT_BUNDLE_IDENTIFIER = com.example.personalhealth.healthkitbridge;
+			INFOPLIST_FILE = Support/Info.plist;
+			CODE_SIGN_ENTITLEMENTS = Support/HealthKitBridge.entitlements;
+			SWIFT_EMIT_LOC_STRINGS = YES;
+			TARGETED_DEVICE_FAMILY = 1;
+			SDKROOT = iphoneos;
+			SWIFT_VERSION = 5.0;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			CODE_SIGNING_ALLOWED = NO;
+			GENERATE_INFOPLIST_FILE = NO;
+		}; name = Debug; };
+		8A32274F24E25593A0129B53 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			PRODUCT_BUNDLE_IDENTIFIER = com.example.personalhealth.healthkitbridge.tests;
+			TEST_HOST = $(BUILT_PRODUCTS_DIR)/HealthKitBridge.app/HealthKitBridge;
+			BUNDLE_LOADER = $(TEST_HOST);
+			SWIFT_VERSION = 5.0;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			TARGETED_DEVICE_FAMILY = 1;
+			SDKROOT = iphoneos;
+			CODE_SIGNING_ALLOWED = NO;
+			GENERATE_INFOPLIST_FILE = YES;
+		}; name = Debug; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		EB3DADE5F0AA5033A61DCA05 = {isa = XCConfigurationList; buildConfigurations = ( 19D7DABD9A36571496F07290 /* Project */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		C47C381DD757504E9C1ACB13 = {isa = XCConfigurationList; buildConfigurations = ( 3765E6A2B5945DE0B9BD6B36 /* Debug */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		5320252AD5475E649CA6DAD2 = {isa = XCConfigurationList; buildConfigurations = ( 8A32274F24E25593A0129B53 /* Debug */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 9B4DC86F06365D61B61304F0 /* Project object */;
+}

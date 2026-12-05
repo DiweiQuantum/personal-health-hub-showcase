@@ -1,0 +1,15 @@
+# PHH synthetic P0 integration
+
+This is a Mac mini TestClient candidate, outside the production Python package and entrypoint. It has no command that starts an HTTP service. From `projects/personal-health-hub`, with the dev extras available, run `python -B -m synthetic_p0.verify`. The runner clears the environment within its subprocess, directs historical ASGI imports to temporary SQLite, disables external pytest plugins, and denies Python IPv4/IPv6 bind/connect. Direct factory usage: `with create_candidate(expected_token=synthetic_token) as app, TestClient(app) as client:`. The factory does not accept a database path and removes its private database on exit.
+
+| Route | Data origin | Contract |
+| --- | --- | --- |
+| `POST /api/v1/healthkit/raw-batches` | reviewed production-analog ingest; candidate-local SQLite | unchanged envelope v1 and durable ACK |
+| `GET /v1/analytics/{trends,recovery,readiness}` | generated fixture only | unchanged v1 bodies and query defaults |
+| `GET /v2/analytics/robust_baseline` | generated fixture by default; explicit `?input=outbox` reads committed values | opt-in v2 robust-only body; no v1 fallback |
+
+All analytics data routes require the candidate's `X-HealthKit-Token` and are read-only. This is an intentional request-level auth addition relative to the prior offline fixture adapter; it does not change schema or production authentication. Successful analytics reads have `Cache-Control: no-store` and `X-PHH-Analytics-Input: synthetic_fixture` or `synthetic_outbox`; no required JSON fields are added. V2 is separately routed and is not a replacement for readiness. The path is a candidate integration choice, not a canonical production endpoint.
+
+The stored slice permits only SDNN / apple_healthkit / night_rest / ms, selected by `HKQuantityTypeIdentifierHeartRateVariabilitySDNN` and the deliberately synthetic bundle `example.invalid.phh.synthetic.night-rest`. It uses the latest complete, non-tombstoned snapshot for each UUID, then admits only single-part summary rows for that feed. Start time determines UTC day, and timestamps after the fixed synthetic `2026-11-01T22:00:00Z` anchor never qualify as current. The reviewed estimator computes daily medians and the 28-day robust baseline from those admitted observations. Missing/stale current abstains with null outputs; baseline-deviation score is non-clinical. This feed-to-identity rule and coverage=1 are test assumptions, not source attestation or a production measurement-context rule.
+
+Provenance: backend base `aae9d56450879c72ed78a997b53ea1fc1b2c82dc`; Outbox evidence `d9bf83337bff92add33f015b0aad7316a91b51ca`; analytics source and reviewed schemas from `ecc8c21` (adapter introduced at `6aca709`, negative tests at `53a53f9`). The original standalone listener is not ported. The v1 and v2 JSON schema bytes match the independent client handoff. Existing v1 responses are verified against all 20 wire fixtures. Swift/Codable execution and release deployment are outside this candidate.

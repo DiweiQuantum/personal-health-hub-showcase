@@ -1,0 +1,61 @@
+{
+  "analytics_version": "recovery-readiness-v1",
+  "as_of": "2026-01-15T00:00:00Z",
+  "components": {},
+  "confidence": {
+    "formula": "baseline_fraction * current_hrv_present * (0.5 + 0.5 * component_fraction)",
+    "inputs": {
+      "baseline_hrv_days": 3,
+      "components_expected": 3,
+      "components_present": 0,
+      "current_hrv_samples": 1,
+      "minimum_baseline_days": 7
+    },
+    "label": "low",
+    "reasons": [
+      "baseline_days_below_minimum",
+      "insufficient",
+      "insufficient_baseline_or_sample"
+    ],
+    "score": 0.0
+  },
+  "contract_version": "ios-analytics-contract-v1",
+  "data_mode": "synthetic_only",
+  "endpoint": "recovery",
+  "fixture": "missing_baseline",
+  "fixture_version": "synthetic-fixtures-v1",
+  "hrv": {
+    "metric": "SDNN",
+    "source": "apple_healthkit"
+  },
+  "provenance": {
+    "data_origin": "synthetic",
+    "fixture_version": "synthetic-fixtures-v1",
+    "generator": "phh_analytics.fixtures"
+  },
+  "quality": [
+    "insufficient",
+    "insufficient_baseline_or_sample"
+  ],
+  "score": null,
+  "scoring": {
+    "baseline_requirement": "at least 7 valid HRV baseline days",
+    "component_direction": {
+      "hrv": "higher_is_better",
+      "resting_hr": "lower_is_better",
+      "sleep": "higher_is_better"
+    },
+    "formula": "50 + 10 * mean(component_z_scores), clamped to [0, 100]",
+    "interpretation": "non-clinical composite; not a diagnosis or validated clinical score"
+  },
+  "status": "unavailable",
+  "timezone": "UTC",
+  "windows": {
+    "baseline_end_date": "2025-12-27",
+    "baseline_start_date": "2025-12-25",
+    "current_date": "2026-01-15",
+    "date_timezone": "UTC",
+    "trend_end_date": "2026-01-14",
+    "trend_start_date": "2026-01-01"
+  }
+}

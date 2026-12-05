@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/phh/ios-analytics-contract-v2/robust-baseline.schema.json",
+  "title": "PHH opt-in synthetic robust baseline response v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "analytics_version",
+    "endpoint",
+    "data_mode",
+    "as_of",
+    "timezone",
+    "windows",
+    "provenance",
+    "metric_identity",
+    "status",
+    "score",
+    "anomaly",
+    "trend",
+    "baseline",
+    "current_coverage",
+    "latest_observation_age_days",
+    "confidence",
+    "quality"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "ios-analytics-contract-v2"
+    },
+    "analytics_version": {
+      "const": "robust-personal-baseline-v1"
+    },
+    "endpoint": {
+      "const": "robust_baseline"
+    },
+    "data_mode": {
+      "const": "synthetic_only"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "T.*Z(?![\\s\\S])"
+    },
+    "timezone": {
+      "const": "UTC"
+    },
+    "windows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_start_date",
+        "baseline_end_date",
+        "current_date",
+        "date_timezone"
+      ],
+      "properties": {
+        "baseline_start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "baseline_end_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "current_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "date_timezone": {
+          "const": "UTC"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_origin",
+        "generator"
+      ],
+      "properties": {
+        "data_origin": {
+          "const": "synthetic"
+        },
+        "generator": {
+          "const": "phh_analytics.baseline_adapter"
+        }
+      }
+    },
+    "metric_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "source",
+        "measurement_context",
+        "unit"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "measurement_context": {
+          "enum": [
+            "night_rest",
+            "spot_check"
+          ]
+        },
+        "unit": {
+          "const": "ms"
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "metric": {
+              "const": "SDNN"
+            },
+            "source": {
+              "const": "apple_healthkit"
+            }
+          }
+        },
+        {
+          "properties": {
+            "metric": {
+              "const": "RMSSD"
+            },
+            "source": {
+              "const": "garmin_connect"
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "available",
+        "unavailable"
+      ]
+    },
+    "score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Single-stream within-person deviation index, not recovery or readiness. Null when unavailable."
+    },
+    "anomaly": {
+      "enum": [
+        null,
+        "none",
+        "low",
+        "high"
+      ]
+    },
+    "trend": {
+      "enum": [
+        null,
+        "stable",
+        "rising",
+        "falling"
+      ]
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "days",
+        "coverage",
+        "target_days",
+        "minimum_days"
+      ],
+      "properties": {
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 28
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "target_days": {
+          "const": 21
+        },
+        "minimum_days": {
+          "const": 14
+        }
+      }
+    },
+    "current_coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "latest_observation_age_days": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Age in UTC calendar days at as_of; null only when no event survived upstream filtering."
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "label"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "label": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "quality": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "source_identity_filtered",
+          "invalid_timestamp",
+          "future_timestamp",
+          "stale_current_timestamp",
+          "invalid_value",
+          "missing_coverage",
+          "invalid_coverage",
+          "zero_coverage",
+          "duplicate_event_id",
+          "conflicting_event_id",
+          "invalid_event_id",
+          "no_observations",
+          "insufficient_baseline_days",
+          "missing_current_value",
+          "current_coverage_below_threshold",
+          "non_finite_derived_value",
+          "non_finite_trend"
+        ]
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "anomaly": {
+          "type": "string"
+        },
+        "baseline": {
+          "properties": {
+            "days": {
+              "minimum": 14
+            }
+          }
+        },
+        "current_coverage": {
+          "minimum": 0.5
+        },
+        "latest_observation_age_days": {
+          "const": 0
+        },
+        "status": {
+          "const": "available"
+        }
+      },
+      "required": [
+        "status"
+      ]
+    },
+    {
+      "properties": {
+        "score": {
+          "type": "null"
+        },
+        "anomaly": {
+          "type": "null"
+        },
+        "trend": {
+          "type": "null"
+        },
+        "confidence": {
+          "properties": {
+            "score": {
+              "const": 0
+            },
+            "label": {
+              "const": "low"
+            }
+          }
+        },
+        "status": {
+          "const": "unavailable"
+        }
+      },
+      "required": [
+        "status"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "latest_observation_age_days": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "current_coverage": {
+            "const": 0
+          },
+          "quality": {
+            "contains": {
+              "const": "stale_current_timestamp"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "quality": {
+            "not": {
+              "contains": {
+                "const": "stale_current_timestamp"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "latest_observation_age_days": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "current_coverage": {
+            "const": 0
+          },
+          "baseline": {
+            "properties": {
+              "days": {
+                "const": 0
+              },
+              "coverage": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

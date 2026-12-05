@@ -1,0 +1,984 @@
+{
+  "$id": "https://example.invalid/phh/ios-analytics-contract-v1/response.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "analytics_version": {
+          "const": "recovery-readiness-v1"
+        },
+        "as_of": {
+          "format": "date-time",
+          "pattern": "Z$",
+          "type": "string"
+        },
+        "confidence": {
+          "additionalProperties": false,
+          "properties": {
+            "formula": {
+              "type": "string"
+            },
+            "label": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "score": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "formula",
+            "label",
+            "reasons",
+            "score"
+          ],
+          "type": "object"
+        },
+        "contract_version": {
+          "const": "ios-analytics-contract-v1"
+        },
+        "data_mode": {
+          "const": "synthetic_only"
+        },
+        "endpoint": {
+          "const": "trends"
+        },
+        "fixture": {
+          "enum": [
+            "complete",
+            "missing_day",
+            "missing_baseline",
+            "missing_current"
+          ]
+        },
+        "fixture_version": {
+          "const": "synthetic-fixtures-v1"
+        },
+        "metric_definition": {
+          "additionalProperties": false,
+          "properties": {
+            "formula": {
+              "type": "string"
+            },
+            "missing_semantics": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "atl_tau_days": {
+                  "type": "number"
+                },
+                "ctl_tau_days": {
+                  "type": "number"
+                },
+                "warmup_days": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "atl_tau_days",
+                "ctl_tau_days",
+                "warmup_days"
+              ],
+              "type": "object"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "formula",
+            "missing_semantics",
+            "name",
+            "parameters",
+            "version"
+          ],
+          "type": "object"
+        },
+        "points": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "observation_state": {
+                      "const": "missing_unknown"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "status": {
+                      "const": "unavailable"
+                    },
+                    "tss": {
+                      "type": "null"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "unavailable"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "atl_end": {
+                      "type": "null"
+                    },
+                    "ctl_end": {
+                      "type": "null"
+                    },
+                    "tsb_end": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "atl_end": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              },
+              "atl_morning": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              },
+              "confidence": {
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  },
+                  "reasons": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "score": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "label",
+                  "reasons",
+                  "score"
+                ],
+                "type": "object"
+              },
+              "ctl_end": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              },
+              "ctl_morning": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              },
+              "date": {
+                "format": "date",
+                "type": "string"
+              },
+              "index": {
+                "type": "number"
+              },
+              "observation_state": {
+                "type": "string"
+              },
+              "quality": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "available",
+                  "unavailable"
+                ]
+              },
+              "tsb_end": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              },
+              "tsb_morning": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              },
+              "tss": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              }
+            },
+            "required": [
+              "atl_end",
+              "atl_morning",
+              "confidence",
+              "ctl_end",
+              "ctl_morning",
+              "date",
+              "index",
+              "observation_state",
+              "quality",
+              "status",
+              "tsb_end",
+              "tsb_morning",
+              "tss"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "data_origin": {
+              "const": "synthetic"
+            },
+            "fixture_version": {
+              "const": "synthetic-fixtures-v1"
+            },
+            "generator": {
+              "const": "phh_analytics.fixtures"
+            }
+          },
+          "required": [
+            "data_origin",
+            "fixture_version",
+            "generator"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "partial"
+          ]
+        },
+        "timezone": {
+          "const": "UTC"
+        },
+        "windows": {
+          "additionalProperties": false,
+          "properties": {
+            "baseline_end_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "baseline_start_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "current_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "date_timezone": {
+              "const": "UTC"
+            },
+            "trend_end_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "trend_start_date": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "baseline_end_date",
+            "baseline_start_date",
+            "current_date",
+            "date_timezone",
+            "trend_end_date",
+            "trend_start_date"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "analytics_version",
+        "as_of",
+        "confidence",
+        "contract_version",
+        "data_mode",
+        "endpoint",
+        "fixture",
+        "fixture_version",
+        "metric_definition",
+        "points",
+        "provenance",
+        "status",
+        "timezone",
+        "windows"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "score": {
+                "type": "number"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "analytics_version": {
+          "const": "recovery-readiness-v1"
+        },
+        "as_of": {
+          "format": "date-time",
+          "pattern": "Z$",
+          "type": "string"
+        },
+        "components": {
+          "additionalProperties": false,
+          "properties": {
+            "hrv": {
+              "type": "number"
+            },
+            "resting_hr": {
+              "type": "number"
+            },
+            "sleep": {
+              "type": "number"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "confidence": {
+          "additionalProperties": false,
+          "properties": {
+            "formula": {
+              "type": "string"
+            },
+            "inputs": {
+              "additionalProperties": false,
+              "properties": {
+                "baseline_hrv_days": {
+                  "type": "number"
+                },
+                "components_expected": {
+                  "type": "number"
+                },
+                "components_present": {
+                  "type": "number"
+                },
+                "current_hrv_samples": {
+                  "type": "number"
+                },
+                "minimum_baseline_days": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "baseline_hrv_days",
+                "components_expected",
+                "components_present",
+                "current_hrv_samples",
+                "minimum_baseline_days"
+              ],
+              "type": "object"
+            },
+            "label": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "score": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "formula",
+            "inputs",
+            "label",
+            "reasons",
+            "score"
+          ],
+          "type": "object"
+        },
+        "contract_version": {
+          "const": "ios-analytics-contract-v1"
+        },
+        "data_mode": {
+          "const": "synthetic_only"
+        },
+        "endpoint": {
+          "const": "recovery"
+        },
+        "fixture": {
+          "enum": [
+            "complete",
+            "missing_day",
+            "missing_baseline",
+            "missing_current"
+          ]
+        },
+        "fixture_version": {
+          "const": "synthetic-fixtures-v1"
+        },
+        "hrv": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "metric": {
+                  "const": "SDNN"
+                },
+                "source": {
+                  "const": "apple_healthkit"
+                }
+              },
+              "required": [
+                "metric",
+                "source"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "metric": {
+                  "const": "RMSSD"
+                },
+                "source": {
+                  "const": "garmin_connect"
+                }
+              },
+              "required": [
+                "metric",
+                "source"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "data_origin": {
+              "const": "synthetic"
+            },
+            "fixture_version": {
+              "const": "synthetic-fixtures-v1"
+            },
+            "generator": {
+              "const": "phh_analytics.fixtures"
+            }
+          },
+          "required": [
+            "data_origin",
+            "fixture_version",
+            "generator"
+          ],
+          "type": "object"
+        },
+        "quality": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "scoring": {
+          "additionalProperties": false,
+          "properties": {
+            "baseline_requirement": {
+              "type": "string"
+            },
+            "component_direction": {
+              "additionalProperties": false,
+              "properties": {
+                "hrv": {
+                  "type": "string"
+                },
+                "resting_hr": {
+                  "type": "string"
+                },
+                "sleep": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "hrv",
+                "resting_hr",
+                "sleep"
+              ],
+              "type": "object"
+            },
+            "formula": {
+              "type": "string"
+            },
+            "interpretation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "baseline_requirement",
+            "component_direction",
+            "formula",
+            "interpretation"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unavailable"
+          ]
+        },
+        "timezone": {
+          "const": "UTC"
+        },
+        "windows": {
+          "additionalProperties": false,
+          "properties": {
+            "baseline_end_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "baseline_start_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "current_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "date_timezone": {
+              "const": "UTC"
+            },
+            "trend_end_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "trend_start_date": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "baseline_end_date",
+            "baseline_start_date",
+            "current_date",
+            "date_timezone",
+            "trend_end_date",
+            "trend_start_date"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "analytics_version",
+        "as_of",
+        "components",
+        "confidence",
+        "contract_version",
+        "data_mode",
+        "endpoint",
+        "fixture",
+        "fixture_version",
+        "hrv",
+        "provenance",
+        "quality",
+        "score",
+        "scoring",
+        "status",
+        "timezone",
+        "windows"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "score": {
+                "type": "number"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "inputs": {
+                    "properties": {
+                      "recovery_score": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "inputs": {
+                    "properties": {
+                      "load_balance_score": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "null"
+              },
+              "status": {
+                "const": "unavailable"
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "analytics_version": {
+          "const": "recovery-readiness-v1"
+        },
+        "as_of": {
+          "format": "date-time",
+          "pattern": "Z$",
+          "type": "string"
+        },
+        "confidence": {
+          "additionalProperties": false,
+          "properties": {
+            "formula": {
+              "type": "string"
+            },
+            "label": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "score": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "formula",
+            "label",
+            "reasons",
+            "score"
+          ],
+          "type": "object"
+        },
+        "contract_version": {
+          "const": "ios-analytics-contract-v1"
+        },
+        "data_mode": {
+          "const": "synthetic_only"
+        },
+        "endpoint": {
+          "const": "readiness"
+        },
+        "fixture": {
+          "enum": [
+            "complete",
+            "missing_day",
+            "missing_baseline",
+            "missing_current"
+          ]
+        },
+        "fixture_version": {
+          "const": "synthetic-fixtures-v1"
+        },
+        "hrv": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "metric": {
+                  "const": "SDNN"
+                },
+                "source": {
+                  "const": "apple_healthkit"
+                }
+              },
+              "required": [
+                "metric",
+                "source"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "metric": {
+                  "const": "RMSSD"
+                },
+                "source": {
+                  "const": "garmin_connect"
+                }
+              },
+              "required": [
+                "metric",
+                "source"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "inputs": {
+          "additionalProperties": false,
+          "properties": {
+            "latest_tsb_end": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "load_balance_score": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "recovery_score": {
+              "type": [
+                "null",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "latest_tsb_end",
+            "load_balance_score",
+            "recovery_score"
+          ],
+          "type": "object"
+        },
+        "provenance": {
+          "additionalProperties": false,
+          "properties": {
+            "data_origin": {
+              "const": "synthetic"
+            },
+            "fixture_version": {
+              "const": "synthetic-fixtures-v1"
+            },
+            "generator": {
+              "const": "phh_analytics.fixtures"
+            }
+          },
+          "required": [
+            "data_origin",
+            "fixture_version",
+            "generator"
+          ],
+          "type": "object"
+        },
+        "quality": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "scoring": {
+          "additionalProperties": false,
+          "properties": {
+            "formula": {
+              "type": "string"
+            },
+            "interpretation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "formula",
+            "interpretation"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unavailable"
+          ]
+        },
+        "timezone": {
+          "const": "UTC"
+        },
+        "windows": {
+          "additionalProperties": false,
+          "properties": {
+            "baseline_end_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "baseline_start_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "current_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "date_timezone": {
+              "const": "UTC"
+            },
+            "trend_end_date": {
+              "format": "date",
+              "type": "string"
+            },
+            "trend_start_date": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "baseline_end_date",
+            "baseline_start_date",
+            "current_date",
+            "date_timezone",
+            "trend_end_date",
+            "trend_start_date"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "analytics_version",
+        "as_of",
+        "confidence",
+        "contract_version",
+        "data_mode",
+        "endpoint",
+        "fixture",
+        "fixture_version",
+        "hrv",
+        "inputs",
+        "provenance",
+        "quality",
+        "score",
+        "scoring",
+        "status",
+        "timezone",
+        "windows"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "PHH isolated synthetic analytics response v1"
+}

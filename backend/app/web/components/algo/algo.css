@@ -1,0 +1,8 @@
+.x-algo{margin-top:12px;overflow-wrap:anywhere}
+.x-algo .btn{min-height:44px}
+.x-algo input{min-height:40px;border:0;border-radius:10px;background:var(--soft);padding:4px 8px;max-width:100%}
+.x-algo input[type=number]{width:96px}
+.x-weeks{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.x-week{width:20px;height:20px;border-radius:5px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px}
+.x-week.met{background:var(--ok-bg);color:var(--ok)}
+.x-week.miss{background:var(--warn-bg);color:var(--warn)}

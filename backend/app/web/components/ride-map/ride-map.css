@@ -1,0 +1,15 @@
+.ride-map { min-width: 0; }
+.ride-map__stage { position: relative; width: 100%; aspect-ratio: 20 / 11; overflow: hidden; border-radius: .5rem; background: Canvas; }
+.ride-map__frame { display: block; width: 100%; height: 100%; border: 0; }
+.ride-map__stage--preview { max-height: 9rem; background: var(--soft, Canvas); }
+.ride-map__stage > svg { display: block; width: 100%; height: 100%; }
+.ride-map__stage > .ride-map__canvas { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ride-map__stage > .ride-map__canvas--ready { opacity: 1; pointer-events: auto; }
+.ride-map__stage > .ride-map__canvas--still.ride-map__canvas--ready { pointer-events: none; }
+.ride-map__controls { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; margin-block: .5rem; }
+.ride-map__status, .ride-map__legend, .ride-map__attribution { font-size: .85em; }
+.ride-map__table-scroll { max-width: 100%; overflow-x: auto; }
+.ride-map__table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ride-map__table :is(th, td) { text-align: right; white-space: nowrap; padding: .4rem .6rem; }
+.ride-map__table :is(th, td):first-child { text-align: left; }
+.ride-map__comparison { overflow-wrap: anywhere; }
